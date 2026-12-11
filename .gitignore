@@ -1,0 +1,9 @@
+# data saat aplikasi dijalankan
+kaskos.json
+*.bak
+*.tmp
+__pycache__/
+
+# catatan pribadi, tidak ikut repo
+NOTES.md
+finalproject_task.md

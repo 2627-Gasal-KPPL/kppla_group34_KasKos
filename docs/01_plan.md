@@ -15,10 +15,10 @@ kami membagi waktu.
 ## Anggota dan Tugas
 | Anggota | NRP | Tugas |
 |---------|-----|-------|
-| Sinurat, Federico | 5025241244 | Plan, requirements, testing, code (`add`, `list`, `delete`) |
-| Hafuza Riffat | 5025251274 | Use case, design, code (`summary`, `budget`, simpan dan muat data) |
+| Sinurat, Federico | 5025241244 | Plan, requirements, code (`delete`, `budget`, simpan dan muat data) |
+| Hafuza Riffat | 5025251274 | Use case, design, code (`add`, `list`, `summary`) |
 
-Kami saling me-review dokumen dan saling mengetes fitur masing-masing.
+Testing dan penggabungan kode kami kerjakan bersama, termasuk saling mengetes fitur buatan yang lain. Dokumen juga kami review bergantian.
 
 ## Jadwal
 | Tanggal | Tahap | Hasil |

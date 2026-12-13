@@ -7,6 +7,11 @@ from datetime import date
 DATA_FILE = "kaskos.json"
 MAX_AMOUNT = 1_000_000_000  # juga mencegah int() gagal pada angka ribuan digit
 
+HELP = """Perintah:
+  delete <nomor>                      hapus pengeluaran
+  budget <kategori> <nominal>         atur budget bulanan per kategori
+  help                                tampilkan daftar perintah
+  exit                                keluar"""
 
 
 def empty_data():
@@ -81,3 +86,62 @@ def parse_amount(text):
 def format_rupiah(amount):
     return "Rp" + f"{amount:,}".replace(",", ".")
 
+
+def delete_expense(data, args):
+    """R3"""
+    if len(args) != 1 or not re.fullmatch(r"\d+", args[0], re.ASCII):
+        return "Nomor harus berupa angka"
+    expenses = data["expenses"]
+    number = int(args[0]) if len(args[0]) <= 10 else 0
+    if not 1 <= number <= len(expenses):
+        return "Pengeluaran tidak ditemukan"
+    expenses.pop(number - 1)
+    save_data(data)
+    return f"Pengeluaran {number} dihapus"
+
+
+def set_budget(data, args):
+    """R5"""
+    if len(args) != 2:
+        return "Format: budget <kategori> <nominal>"
+    amount, error = parse_amount(args[1])
+    if error:
+        return error
+    category = args[0].lower()
+    data["budgets"][category] = amount
+    save_data(data)
+    return f"Budget {category} diatur: {format_rupiah(amount)}"
+
+
+def main():
+    data = load_data()
+    commands = {
+        "delete": lambda args: delete_expense(data, args),
+        "budget": lambda args: set_budget(data, args),
+        "help": lambda args: HELP,
+    }
+    print("KasKos. Ketik help untuk melihat daftar perintah.")
+    while True:
+        try:
+            line = input("> ")
+        except (EOFError, KeyboardInterrupt):
+            print("\nSampai jumpa!")
+            return
+        parts = line.split()
+        if not parts:
+            continue
+        command, args = parts[0].lower(), parts[1:]
+        if command == "exit":
+            print("Sampai jumpa!")
+            return
+        if command not in commands:
+            print("Perintah tidak dikenal. Ketik help untuk melihat daftar perintah")
+            continue
+        try:
+            print(commands[command](args))
+        except OSError as e:
+            print(f"Gagal menyimpan data: {e}")
+
+
+if __name__ == "__main__":
+    main()

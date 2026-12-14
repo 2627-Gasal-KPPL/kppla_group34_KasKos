@@ -21,23 +21,4 @@ aplikasi dijalankan (R6).
 
 ## Use Case Diagram
 
-```mermaid
-flowchart LR
-    U[Mahasiswa / Anak Kos]
-
-    subgraph KasKos
-        A([Add Expense])
-        B([List Expenses])
-        C([Delete Expense])
-        D([View Summary])
-        E([Set Budget])
-        F([View Remaining Budget])
-    end
-
-    U --- A
-    U --- B
-    U --- C
-    U --- D
-    U --- E
-    D -.-> F
-```
+![Use case diagram](use_case_diagram.png)

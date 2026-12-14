@@ -71,7 +71,7 @@ Jika data awal kosong, total pengeluaran adalah Rp45.000, dengan pengeluaran kat
 
 - [Rencana proyek](docs/01_plan.md)
 - [Requirements](docs/02_requirements.md)
-- [Use case](docs/03_use_case/use_case.md)
+- [Use case](docs/03_use_case/use_cases.md)
 - [Design](docs/04_design.md)
 - [Testing](docs/05_testing.md)
 - [Source code](src/kaskos.py)

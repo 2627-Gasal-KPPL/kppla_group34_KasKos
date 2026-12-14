@@ -44,21 +44,21 @@ dan expenses.
 
 ## 4. Desain Fungsi
 
-| Fungsi | Kegunaan |
-|--------|----------|
-| main() | Menjalankan aplikasi dan menerima perintah |
-| add_expense() | Menambahkan pengeluaran baru |
-| list_expenses() | Menampilkan daftar pengeluaran |
-| delete_expense() | Menghapus pengeluaran |
-| summary() | Menghitung pengeluaran dan sisa budget bulanan |
-| set_budget() | Mengatur budget per kategori |
-| load_data() | Membaca data dari file JSON |
-| save_data() | Menyimpan data ke file JSON |
-| empty_data() | Membuat struktur data kosong |
-| is_date() | Memvalidasi tanggal |
-| is_valid() | Memvalidasi struktur data |
-| parse_amount() | Memvalidasi nominal |
-| format_rupiah() | Mengubah nominal ke format rupiah |
+| Fungsi | Kegunaan | Requirement |
+|--------|----------|-------------|
+| main() | Menjalankan aplikasi dan menerima perintah | - |
+| add_expense() | Menambahkan pengeluaran baru | R1 |
+| list_expenses() | Menampilkan daftar pengeluaran | R2 |
+| delete_expense() | Menghapus pengeluaran | R3 |
+| summary() | Menghitung pengeluaran dan sisa budget bulanan | R4, R5 |
+| set_budget() | Mengatur budget per kategori | R5 |
+| load_data() | Membaca data dari file JSON | R6 |
+| save_data() | Menyimpan data ke file JSON | R6 |
+| empty_data() | Membuat struktur data kosong | R6 |
+| is_date() | Memvalidasi tanggal | R6 |
+| is_valid() | Memvalidasi struktur data | R6 |
+| parse_amount() | Memvalidasi nominal | R1, R5 |
+| format_rupiah() | Mengubah nominal ke format rupiah | R1-R5 |
 
 ## 5. Alur Program
 
@@ -95,3 +95,18 @@ flowchart TD
 - Penyimpanan menggunakan file sementara untuk mengurangi
   risiko kerusakan data.
 - Pengeluaran dan budget dimuat kembali saat aplikasi dibuka.
+
+## 7. Daftar Command
+
+| Command | Kegunaan | Contoh |
+|---------|----------|--------|
+| `add <nominal> <kategori> <catatan>` | Mencatat pengeluaran baru | `add 15000 makan Nasi padang` |
+| `list` | Menampilkan semua pengeluaran | `list` |
+| `delete <nomor>` | Menghapus pengeluaran sesuai nomor di `list` | `delete 2` |
+| `summary` | Menampilkan total bulan ini per kategori dan sisa budget | `summary` |
+| `budget <kategori> <nominal>` | Mengatur budget bulanan per kategori | `budget makan 100000` |
+| `help` | Menampilkan daftar perintah | `help` |
+| `exit` | Keluar dari aplikasi | `exit` |
+
+Nominal ditulis sebagai bilangan bulat tanpa titik, lebih dari 0
+dan maksimal 1.000.000.000. Kategori disimpan dalam huruf kecil.

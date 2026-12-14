@@ -6,7 +6,7 @@ KasKos adalah aplikasi Command Line Interface (CLI) untuk membantu mahasiswa dan
 
 | Nama | NRP |
 | --- | --- |
-| Federico Sinurat | 5025241244 |
+| Sinurat, Federico | 5025241244 |
 | Hafuza Riffat | 5025251274 |
 
 ## Fitur

@@ -75,6 +75,7 @@ Jika data awal kosong, total pengeluaran adalah Rp45.000, dengan pengeluaran kat
 - [Design](docs/04_design.md)
 - [Testing](docs/05_testing.md)
 - [Source code](src/kaskos.py)
+- [Slides presentasi](slides.pdf)
 
 ## Metode pengembangan dan pengujian
 
